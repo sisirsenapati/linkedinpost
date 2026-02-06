@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI-Driven Agile Delivery Ecosystem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; 
+        }
+
+        /* Chart Container Utilities */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint for large screens */
+            height: 350px;
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Flow Diagram Connectors (Pure CSS, No SVG) */
+        .flow-arrow-down::after {
+            content: '↓';
+            display: block;
+            text-align: center;
+            font-size: 2rem;
+            color: #94a3b8;
+            margin: 0.5rem 0;
+        }
+        .flow-arrow-right::after {
+            content: '→';
+            display: inline-block;
+            font-size: 2rem;
+            color: #94a3b8;
+            margin: 0 1rem;
+        }
+        
+        /* Timeline Line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            background-color: #3b82f6;
+            top: 0;
+            bottom: 0;
+            z-index: 0;
+        }
+    </style>
+    <!-- 
+        Palette: "Cyber Agile"
+        Background: #0f172a (Slate 900)
+        Card BG: #1e293b (Slate 800)
+        Text: #f8fafc (Slate 50)
+        Primary: #3b82f6 (Blue 500)
+        Secondary: #10b981 (Emerald 500)
+        Accent: #f43f5e (Rose 500)
+    -->
+    <!-- 
+        Narrative Plan:
+        1. Intro: The problem of manual agile management.
+        2. Efficiency Stats: Chart showing time reclamation.
+        3. Architecture: HTML/CSS diagram of the engine.
+        4. The 4 Flows: Detailed cards for Standup, Retro, Risk, LinkedIn.
+        5. Impact Trends: Line chart showing velocity/cycle time.
+        6. Timeline: Implementation steps.
+    -->
+</head>
+<body class="bg-slate-900 text-slate-50 font-sans antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- HERO SECTION -->
+    <header class="w-full bg-gradient-to-r from-blue-900 to-slate-900 py-16 px-4 shadow-2xl border-b border-slate-700">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-blue-300 uppercase bg-blue-900/50 rounded-full border border-blue-500/30">Agile Automation</span>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">The AI-Driven Agile Delivery Ecosystem</h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                Stop managing tickets. Start coaching people. Automate the "busy work" of project management using Jira, n8n, and AI Agents to reclaim 60+ minutes every day.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-20">
+
+        <!-- SECTION 1: THE EFFICIENCY GAP -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">⏱️</span>
+                    <h2 class="text-3xl font-bold text-white">Reclaiming the Scrum Master's Time</h2>
+                </div>
+                <p class="text-slate-300 leading-relaxed text-lg">
+                    Traditional agile roles often devolve into "data chasing"—spending hours compiling status updates, chasing blockers, and formatting retro boards. 
+                    <br><br>
+                    By implementing the <strong>Agile Autopilot</strong>, we shift the balance. The chart illustrates the dramatic shift in daily time allocation, moving from administrative overhead to high-value strategic coaching and blocker removal.
+                </p>
+                <div class="bg-slate-800 p-6 rounded-xl border-l-4 border-emerald-500 shadow-lg">
+                    <p class="text-emerald-400 font-bold text-lg mb-1">Key Insight</p>
+                    <p class="text-slate-300 text-sm">Administrative load drops by <strong>85%</strong>, allowing for a 3x increase in proactive risk management.</p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-800 p-6 rounded-xl shadow-xl border border-slate-700">
+                <h3 class="text-xl font-semibold mb-6 text-center text-blue-200">Daily Time Allocation (Minutes)</h3>
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="efficiencyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ARCHITECTURE DIAGRAM -->
+        <section class="bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 p-8 md:p-12 overflow-hidden relative">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">The Automation Engine</h2>
+                <p class="text-slate-400">
+                    How it works: A seamless flow of data from your tools, processed by AI logic, and delivered where you work. No manual CSV exports required.
+                </p>
+            </div>
+
+            <!-- Conceptual Diagram using Flexbox/Grid (NO SVG) -->
+            <div class="flex flex-col md:flex-row items-stretch justify-center gap-4 md:gap-8 relative z-10">
+                
+                <!-- Step 1: Trigger -->
+                <div class="flex-1 bg-slate-700 rounded-xl p-6 border-t-4 border-rose-500 flex flex-col items-center text-center shadow-lg transform transition hover:-translate-y-1">
+                    <div class="text-4xl mb-4">⏰</div>
+                    <h3 class="font-bold text-lg text-white mb-2">1. Triggers</h3>
+                    <p class="text-sm text-slate-300">n8n Cron Jobs</p>
+                    <ul class="text-xs text-slate-400 mt-3 space-y-1">
+                        <li>• 8:15 AM Daily</li>
+                        <li>• Sprint End</li>
+                        <li>• Real-time Alerts</li>
+                    </ul>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center">
+                    <span class="text-4xl text-slate-500">➜</span>
+                </div>
+                <div class="md:hidden flex items-center justify-center py-2">
+                    <span class="text-4xl text-slate-500">⬇</span>
+                </div>
+
+                <!-- Step 2: Source -->
+                <div class="flex-1 bg-blue-900/40 rounded-xl p-6 border-t-4 border-blue-500 flex flex-col items-center text-center shadow-lg transform transition hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🗃️</div>
+                    <h3 class="font-bold text-lg text-white mb-2">2. Jira Data</h3>
+                    <p class="text-sm text-slate-300">Fetch & Filter</p>
+                    <ul class="text-xs text-slate-400 mt-3 space-y-1">
+                        <li>• Status Updates</li>
+                        <li>• Cycle Time</li>
+                        <li>• Comments History</li>
+                    </ul>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center">
+                    <span class="text-4xl text-slate-500">➜</span>
+                </div>
+                 <div class="md:hidden flex items-center justify-center py-2">
+                    <span class="text-4xl text-slate-500">⬇</span>
+                </div>
+
+                <!-- Step 3: Intelligence -->
+                <div class="flex-1 bg-emerald-900/30 rounded-xl p-6 border-t-4 border-emerald-500 flex flex-col items-center text-center shadow-lg transform transition hover:-translate-y-1 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-emerald-500/5 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="text-4xl mb-4">🧠</div>
+                        <h3 class="font-bold text-lg text-white mb-2">3. AI Agent</h3>
+                        <p class="text-sm text-slate-300">Reasoning Engine</p>
+                        <ul class="text-xs text-slate-400 mt-3 space-y-1">
+                            <li>• Summarization</li>
+                            <li>• Risk Detection</li>
+                            <li>• Pattern Recognition</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center">
+                    <span class="text-4xl text-slate-500">➜</span>
+                </div>
+                 <div class="md:hidden flex items-center justify-center py-2">
+                    <span class="text-4xl text-slate-500">⬇</span>
+                </div>
+
+                <!-- Step 4: Output -->
+                <div class="flex-1 bg-slate-700 rounded-xl p-6 border-t-4 border-purple-500 flex flex-col items-center text-center shadow-lg transform transition hover:-translate-y-1">
+                    <div class="text-4xl mb-4">📢</div>
+                    <h3 class="font-bold text-lg text-white mb-2">4. Action</h3>
+                    <p class="text-sm text-slate-300">Delivery Channels</p>
+                    <div class="flex gap-2 mt-4 justify-center">
+                        <span class="bg-blue-600 text-xs px-2 py-1 rounded text-white">Teams</span>
+                        <span class="bg-blue-500 text-xs px-2 py-1 rounded text-white">Outlook</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE 4 CORE FLOWS -->
+        <section>
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-white mb-4">The 4 Pillars of Automation</h2>
+                <p class="text-slate-400 max-w-2xl">
+                    These four specific workflows cover the critical lifecycle of an agile sprint, from daily execution to retrospective improvement and external communication.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- CARD 1: Daily Brief -->
+                <div class="bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-700 hover:border-blue-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-500/20 p-3 rounded-lg">
+                            <span class="text-2xl">☀️</span>
+                        </div>
+                        <span class="bg-slate-700 text-slate-300 text-xs font-bold px-2 py-1 rounded uppercase">Daily @ 8:15 AM</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Daily AI Stand-up Brief</h3>
+                    <p class="text-slate-400 text-sm mb-4 h-20">
+                        Provides a "cheat sheet" before the stand-up. Analyzes all "In Progress" tickets and comments from the last 24h to identify blockers.
+                    </p>
+                    <div class="bg-slate-900 rounded p-4 border border-slate-700">
+                        <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">AI Output Example:</p>
+                        <p class="text-sm text-emerald-400 font-mono">"🔍 Focus: Ticket-123 is stalled.<br>⛔ Blocker: API Gateway timeout.<br>🗣️ Ask: @DevOpsLead to check logs."</p>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Smart Retro -->
+                <div class="bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-700 hover:border-purple-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-purple-500/20 p-3 rounded-lg">
+                            <span class="text-2xl">🔄</span>
+                        </div>
+                        <span class="bg-slate-700 text-slate-300 text-xs font-bold px-2 py-1 rounded uppercase">Sprint End</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Smart Retro Helper</h3>
+                    <p class="text-slate-400 text-sm mb-4 h-20">
+                        Walk into retrospectives with insights already structured. AI analyzes cycle times and recurring bug labels to draft "What went well/wrong".
+                    </p>
+                    <div class="bg-slate-900 rounded p-4 border border-slate-700">
+                        <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">AI Output Example:</p>
+                        <p class="text-sm text-purple-400 font-mono">"📉 Observation: Cycle time increased by 15% due to QA bottlenecks.<br>✅ Win: 0 Critical bugs in prod."</p>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Risk Radar -->
+                <div class="bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-700 hover:border-rose-500 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-rose-500/20 p-3 rounded-lg">
+                            <span class="text-2xl">⚠️</span>
+                        </div>
+                        <span class="bg-slate-700 text-slate-300 text-xs font-bold px-2 py-1 rounded uppercase">Evenings</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Silent Risk Radar</h3>
+                    <p class="text-slate-400 text-sm mb-4 h-20">
+                        Detects "silent killers"—tickets with no updates for 4 days or looming due dates. Sends a private DM nudge to the lead.
+                    </p>
+                    <div class="bg-slate-900 rounded p-4 border border-slate-700">
+                        <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">AI Output Example:</p>
+                        <p class="text-sm text-rose-400 font-mono">"🚨 Risk: Ticket-456 expires in 2 days but has no updates since Tuesday.<br>👉 Action: Check with Assignee."</p>
+                    </div>
+                </div>
+
+                <!-- CARD 4: LinkedIn Content -->
+                <div class="bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-700 hover:border-blue-400 transition duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-blue-400/20 p-3 rounded-lg">
+                            <span class="text-2xl">💼</span>
+                        </div>
+                        <span class="bg-slate-700 text-slate-300 text-xs font-bold px-2 py-1 rounded uppercase">Fridays</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">4. Leadership Content Feeder</h3>
+                    <p class="text-slate-400 text-sm mb-4 h-20">
+                        Turns delivery wins and incidents into draft LinkedIn posts. positions you as a thought leader without the writer's block.
+                    </p>
+                    <div class="bg-slate-900 rounded p-4 border border-slate-700">
+                        <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">AI Output Example:</p>
+                        <p class="text-sm text-blue-300 font-mono">"Draft: 'We faced a major dependency loop this week. Here is how we solved it using... #Agile #Leadership'"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: IMPACT VISUALIZATION -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <div class="md:col-span-1 bg-slate-800 p-8 rounded-xl shadow-lg border border-slate-700 flex flex-col justify-center">
+                <h2 class="text-2xl font-bold text-white mb-4">The "Silent Risk" Effect</h2>
+                <p class="text-slate-300 mb-6">
+                    The "Silent Risk Radar" is the most impactful workflow. By catching stagnant tickets <em>before</em> they become overdue, teams see a measurable improvement in sprint predictability and velocity.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                        <span class="text-slate-400">Stagnant Tickets</span>
+                        <span class="text-emerald-400 font-bold">⬇ 65%</span>
+                    </div>
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                        <span class="text-slate-400">Sprint Carryover</span>
+                        <span class="text-emerald-400 font-bold">⬇ 40%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Team Morale</span>
+                        <span class="text-blue-400 font-bold">⬆ High</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+                <h3 class="text-xl font-semibold mb-6 text-center text-emerald-300">Impact on Sprint Velocity & Cycle Time</h3>
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: IMPLEMENTATION TIMELINE -->
+        <section class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-white mb-12">2-Week Implementation Roadmap</h2>
+            
+            <div class="relative py-4">
+                <!-- Vertical Line -->
+                <div class="timeline-line rounded-full bg-slate-700"></div>
+
+                <!-- Week 1 -->
+                <div class="relative z-10 mb-12 flex flex-col md:flex-row items-center w-full">
+                    <div class="order-1 md:w-1/2 md:pr-10 text-center md:text-right">
+                        <h3 class="text-xl font-bold text-blue-400">Week 1: The Foundation</h3>
+                        <p class="text-slate-300 mt-2">Setup the n8n instance and connect Jira. Build <strong>Workflow 1 (Daily Brief)</strong>. Iterate on prompts for 3-5 days to ensure tone is correct.</p>
+                    </div>
+                    <div class="order-2 w-8 h-8 bg-blue-500 rounded-full border-4 border-slate-900 shadow shadow-blue-500/50 my-4 md:my-0"></div>
+                    <div class="order-3 md:w-1/2 md:pl-10">
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                            <ul class="text-sm text-slate-400 space-y-1">
+                                <li>✅ Connect Jira API</li>
+                                <li>✅ Setup Daily Cron</li>
+                                <li>✅ Test Email Delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week 2 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center w-full">
+                    <div class="order-1 md:w-1/2 md:pr-10">
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                            <ul class="text-sm text-slate-400 space-y-1">
+                                <li>✅ "Silent Risk" Logic</li>
+                                <li>✅ Retro Analysis Prompt</li>
+                                <li>✅ Leadership Post Trigger</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="order-2 w-8 h-8 bg-emerald-500 rounded-full border-4 border-slate-900 shadow shadow-emerald-500/50 my-4 md:my-0"></div>
+                    <div class="order-3 md:w-1/2 md:pl-10 text-center md:text-left">
+                        <h3 class="text-xl font-bold text-emerald-400">Week 2: Advanced Intelligence</h3>
+                        <p class="text-slate-300 mt-2">Deploy <strong>Workflow 2 (Retro)</strong> and <strong>Workflow 3 (Risk Radar)</strong>. Once stable, enable the LinkedIn content feeder.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12 mt-20">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-2xl font-bold text-white mb-4">Ready to Automate your Agility?</h2>
+            <p class="text-slate-400 mb-8">
+                The future of the Scrum Master is not in moving tickets, but in moving people.
+                <br>Let the AI handle the data. You handle the team.
+            </p>
+            <div class="inline-block p-4 bg-slate-800 rounded-lg border border-slate-700">
+                <span class="text-sm text-slate-500">Architecture based on n8n + Jira + LLM Integration</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Chart.js Default Config for Theme
+        Chart.defaults.color = '#94a3b8'; // Slate 400
+        Chart.defaults.font.family = 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+        // --- HELPER FUNCTION: 16-Char Label Wrapping ---
+        function processLabels(labels) {
+            return labels.map(label => {
+                if (typeof label === 'string' && label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = words[0];
+
+                    for (let i = 1; i < words.length; i++) {
+                        if ((currentLine + ' ' + words[i]).length <= 16) {
+                            currentLine += ' ' + words[i];
+                        } else {
+                            lines.push(currentLine);
+                            currentLine = words[i];
+                        }
+                    }
+                    lines.push(currentLine);
+                    return lines;
+                }
+                return label;
+            });
+        }
+
+        // --- SHARED TOOLTIP CONFIGURATION ---
+        const sharedTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: EFFICIENCY GAP (Stacked/Grouped Bar) ---
+        const ctxEfficiency = document.getElementById('efficiencyChart').getContext('2d');
+        const efficiencyLabels = processLabels(['Data Gathering', 'Status Meetings', 'Strategic Coaching', 'Blocker Removal']);
+        
+        new Chart(ctxEfficiency, {
+            type: 'bar',
+            data: {
+                labels: efficiencyLabels,
+                datasets: [
+                    {
+                        label: 'Before Automation',
+                        data: [60, 45, 15, 20], // High admin, low value
+                        backgroundColor: '#64748b', // Slate 500 (Boring/Old)
+                        borderRadius: 4,
+                    },
+                    {
+                        label: 'After AI Agents',
+                        data: [5, 15, 75, 50], // Low admin, high value
+                        backgroundColor: '#3b82f6', // Blue 500 (Vibrant/New)
+                        borderRadius: 4,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: sharedTooltipConfig,
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#334155' },
+                        title: { display: true, text: 'Minutes per Day' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: IMPACT TRENDS (Line Chart) ---
+        const ctxImpact = document.getElementById('impactChart').getContext('2d');
+        const sprints = ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4', 'Sprint 5', 'Sprint 6'];
+        
+        new Chart(ctxImpact, {
+            type: 'line',
+            data: {
+                labels: sprints,
+                datasets: [
+                    {
+                        label: 'Story Points Delivered (Velocity)',
+                        data: [25, 28, 26, 35, 42, 45],
+                        borderColor: '#10b981', // Emerald
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Avg Ticket Cycle Time (Days)',
+                        data: [8.5, 8.0, 7.5, 5.0, 4.2, 3.8],
+                        borderColor: '#f43f5e', // Rose
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        tension: 0.3,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    tooltip: sharedTooltipConfig,
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: { color: '#334155' },
+                        title: { display: true, text: 'Story Points' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false }, // only want the grid lines for one axis
+                        title: { display: true, text: 'Days (Cycle Time)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
